@@ -1,0 +1,110 @@
+/* Custom responsive styles for DataTable */
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+#filesTable {
+    width: 100% !important;
+}
+
+/* Card View for Mobile */
+@media screen and (max-width: 768px) {
+
+    /* Hide the table header */
+    #filesTable thead {
+        display: none;
+    }
+
+    /* Make table elements behave like block elements */
+    #filesTable,
+    #filesTable tbody,
+    #filesTable tr,
+    #filesTable td {
+        display: block;
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    /* Style the rows as cards */
+    #filesTable tr {
+        margin-bottom: 15px;
+        background-color: #fff;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+    }
+
+    /* Style the cells */
+    #filesTable td {
+        text-align: right;
+        padding: 12px 15px;
+        padding-left: 45%;
+        /* Space for label */
+        position: relative;
+        border-bottom: 1px solid #f0f0f0;
+        min-height: 45px;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+    }
+
+    #filesTable td:last-child {
+        border-bottom: 0;
+        padding-left: 15px;
+        justify-content: center;
+        background-color: #f8f9fa;
+    }
+
+    /* Add labels using :before pseudo-element */
+    #filesTable td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 15px;
+        width: 40%;
+        white-space: nowrap;
+        text-align: left;
+        font-weight: 600;
+        color: #6c757d;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    /* Hide label for Action column and center content */
+    #filesTable td[data-label="Action"]::before {
+        display: none;
+    }
+
+    /* Adjust button group for mobile */
+    #filesTable .btn-group {
+        display: flex;
+        gap: 5px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    #filesTable .btn {
+        padding: 6px 12px;
+        font-size: 14px;
+    }
+}
+
+/* Custom scrollbar for better mobile experience */
+.table-responsive::-webkit-scrollbar {
+    height: 6px;
+}
+
+.table-responsive::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 3px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
